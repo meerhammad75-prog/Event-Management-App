@@ -35,11 +35,11 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
     final imageSize = size.width * 0.75;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
           // ── White base ──────────────────────────────────────────
-          Container(color: Colors.white),
+          Container(color: Theme.of(context).scaffoldBackgroundColor),
 
           // ── Pattern overlay: multiply blends black→transparent ──
           // Black pixels become invisible, red pattern shows on white
@@ -140,7 +140,7 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                     },
                   ),
                 ),
-SizedBox(height: MediaQuery.of(context).size.height * 0.04,),
+                SizedBox(height: MediaQuery.of(context).size.height * 0.04,),
                 // Dots
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -1,6 +1,7 @@
-import 'dart:io' as dart_io;
 import 'package:flutter/material.dart';
 import 'model/events.dart';
+import 'dart:io' as dart_io;
+
 class EventDetailScreen extends StatefulWidget {
   final Event event;
   final Set<Event> favoriteEvents;
@@ -41,8 +42,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   String _monthName(int month) {
     const months = [
-      "January","February","March","April","May","June",
-      "July","August","September","October","November","December"
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
     ];
     return months[month - 1];
   }
@@ -55,17 +56,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         width: double.infinity,
         height: double.infinity,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(color: Colors.grey.shade300),
+        errorBuilder: (_, __, ___) =>
+            Container(color: Colors.grey.shade400),
       );
     }
-    // ✅ Local file from image_picker
     if (path.startsWith("/")) {
       return Image.file(
         dart_io.File(path),
         width: double.infinity,
         height: double.infinity,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(color: Colors.grey.shade300),
+        errorBuilder: (_, __, ___) =>
+            Container(color: Colors.grey.shade400),
       );
     }
     return Image.asset(
@@ -73,14 +75,19 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       width: double.infinity,
       height: double.infinity,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => Container(color: Colors.grey.shade300),
+      errorBuilder: (_, __, ___) =>
+          Container(color: Colors.grey.shade400),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: Column(
         children: [
           // ── Full-width image with back + heart overlay ──────────
@@ -90,7 +97,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               fit: StackFit.expand,
               children: [
                 _buildImage(),
-
                 // Dark gradient at top for icon visibility
                 Container(
                   decoration: const BoxDecoration(
@@ -101,7 +107,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     ),
                   ),
                 ),
-
                 // Back arrow
                 Positioned(
                   top: MediaQuery.of(context).padding.top + 12,
@@ -112,7 +117,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         color: Colors.white, size: 26),
                   ),
                 ),
-
                 // Heart icon
                 Positioned(
                   top: MediaQuery.of(context).padding.top + 12,
@@ -141,88 +145,87 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
                   Text(
                     widget.event.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 14),
-
-                  // Date
                   Row(
                     children: [
-                      const Icon(Icons.calendar_today_outlined,
-                          size: 16, color: Colors.black87),
+                      Icon(Icons.calendar_today_outlined,
+                          size: 16,
+                          color: colorScheme.onSurface.withOpacity(0.7)),
                       const SizedBox(width: 8),
                       Text(
                         _formatDateTime(widget.event),
-                        style: const TextStyle(
-                            fontSize: 13, color: Colors.black87),
+                        style: TextStyle(
+                            fontSize: 13,
+                            color:
+                            colorScheme.onSurface.withOpacity(0.7)),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
-
-                  // Location
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.location_on_outlined,
-                          size: 16, color: Colors.black87),
+                      Icon(Icons.location_on_outlined,
+                          size: 16,
+                          color: colorScheme.onSurface.withOpacity(0.7)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           widget.event.location,
-                          style: const TextStyle(
-                              fontSize: 13, color: Colors.black87),
+                          style: TextStyle(
+                              fontSize: 13,
+                              color: colorScheme.onSurface
+                                  .withOpacity(0.7)),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 20),
-
-                  // Event Detail heading
-                  const Text(
+                  Text(
                     'Event Detail',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 10),
-
-                  // Description box
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark
+                          ? const Color(0xFF2C2C2C)
+                          : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.07),
+                          color: isDark
+                              ? Colors.black38
+                              : Colors.black.withOpacity(0.07),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
                       ],
                     ),
-                    child: const Text(
-                      'Lorem ipsum dolor sit amet consectetur. Sed volutpat euismod enim accumsan quam posuere. Tortor pretium lorem dui metus amet in sed. Sodales volutpat maecenas et quisque nibh ultrices in nulla. Enim fames quam turpis pellentesque vivamus massa.Lorem ipsum dolor sit amet consectetur. Sed volutpat euismod enim accumsan quam posuere. Tortor pretium lorem dui metus amet in sed. Sodales volutpat maecenas et quisque nibh ultrices in nulla. Enim fames quam turpis pellentesque vivamus massa.Lorem ipsum dolor sit amet consectetur. Sed volutpat euismod enim accumsan',
+                    child: Text(
+                      'Lorem ipsum dolor sit amet consectetur. Sed volutpat euismod enim accumsan quam posuere. Tortor pretium lorem dui metus amet in sed. Sodales volutpat maecenas et quisque nibh ultrices in nulla. Enim fames quam turpis pellentesque vivamus massa.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF444444),
+                        color: colorScheme.onSurface.withOpacity(0.75),
                         height: 1.6,
                       ),
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // Add to calendar button
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -234,7 +237,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _isAdded ? Colors.grey : _red,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding:
+                        const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
