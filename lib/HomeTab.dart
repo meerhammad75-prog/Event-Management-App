@@ -335,171 +335,169 @@ class _HomeTabState extends State<HomeTab> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return Dialog(
-              backgroundColor: theme.dialogBackgroundColor,
-              insetPadding: const EdgeInsets.symmetric(
+                backgroundColor: theme.dialogBackgroundColor,
+                insetPadding: const EdgeInsets.symmetric(
                 horizontal: 11,
                 vertical: 60,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: Icon(Icons.close,
-                              size: 22, color: colorScheme.onSurface),
-                        ),
-                        Text(
-                          "Filter Events",
+            ),
+            child: ConstrainedBox(                          // ← add this
+            constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.80,
+            ),
+            child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: SingleChildScrollView(
+            child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Icon(Icons.close,
+                                size: 22, color: colorScheme.onSurface),
+                          ),
+                          Text(
+                            "Filter Events",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(width: 22),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      Text("City",
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: colorScheme.onSurface,
-                          ),
-                        ),
-                        const SizedBox(width: 22),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    Text("City",
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface)),
-                    const SizedBox(height: 8),
-                    _buildDropdown(
-                      context: context,
-                      hint: "Select City",
-                      value: selectedCity,
-                      items: const [
-                        "New York", "Los Angeles", "Chicago", "Houston"
-                      ],
-                      onChanged: (val) =>
-                          setDialogState(() => selectedCity = val),
-                    ),
-                    const SizedBox(height: 14),
-                    Text("State",
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface)),
-                    const SizedBox(height: 8),
-                    _buildDropdown(
-                      context: context,
-                      hint: "Select State",
-                      value: selectedState,
-                      items: const [
-                        "New Jersey", "California", "Texas", "Florida"
-                      ],
-                      onChanged: (val) =>
-                          setDialogState(() => selectedState = val),
-                    ),
-                    const SizedBox(height: 14),
-                    Text("Groups",
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface)),
-                    const SizedBox(height: 8),
-                    _buildDropdown(
-                      context: context,
-                      hint: "Group",
-                      value: selectedGroup,
-                      items: const ["Group A", "Group B", "Group C"],
-                      onChanged: (val) =>
-                          setDialogState(() => selectedGroup = val),
-                    ),
-                    const SizedBox(height: 16),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final chipWidth = (constraints.maxWidth - 12) / 3;
-                        return Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            "Religious", "Business", "Fitness",
-                            "Education", "Community"
-                          ].asMap().entries.map((e) {
-                            final icons = [
-                              Icons.star_border,
-                              Icons.business,
-                              Icons.fitness_center,
-                              Icons.school,
-                              Icons.people,
-                            ];
-                            return SizedBox(
-                              width: chipWidth,
-                              child: _buildChip(
-                                  e.value,
-                                  icons[e.key],
-                                  selectedCategories,
-                                  setDialogState,
-                                  context),
-                            );
-                          }).toList(),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () {
-                              setDialogState(() {
-                                selectedCity = null;
-                                selectedState = null;
-                                selectedGroup = null;
-                                selectedCategories.clear();
-                              });
-                            },
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                  color: colorScheme.onSurface, width: 1.5),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurface)),
+                      const SizedBox(height: 8),
+                      _buildDropdown(
+                        context: context,
+                        hint: "Select City",
+                        value: selectedCity,
+                        items: const [
+                          "New York", "Los Angeles", "Chicago", "Houston"
+                        ],
+                        onChanged: (val) =>
+                            setDialogState(() => selectedCity = val),
+                      ),
+                      const SizedBox(height: 14),
+                      Text("State",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurface)),
+                      const SizedBox(height: 8),
+                      _buildDropdown(
+                        context: context,
+                        hint: "Select State",
+                        value: selectedState,
+                        items: const [
+                          "New Jersey", "California", "Texas", "Florida"
+                        ],
+                        onChanged: (val) =>
+                            setDialogState(() => selectedState = val),
+                      ),
+                      const SizedBox(height: 14),
+                      Text("Groups",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurface)),
+                      const SizedBox(height: 8),
+                      _buildDropdown(
+                        context: context,
+                        hint: "Group",
+                        value: selectedGroup,
+                        items: const ["Group A", "Group B", "Group C"],
+                        onChanged: (val) =>
+                            setDialogState(() => selectedGroup = val),
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          "Religious", "Business", "Fitness",
+                          "Education", "Community"
+                        ].asMap().entries.map((e) {
+                          final icons = [
+                            Icons.star_border,
+                            Icons.business,
+                            Icons.fitness_center,
+                            Icons.school,
+                            Icons.people,
+                          ];
+                          return _buildChip(
+                            e.value,
+                            icons[e.key],
+                            selectedCategories,
+                            setDialogState,
+                            context,
+                          );
+                        }).toList(),
+                      ),                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () {
+                                setDialogState(() {
+                                  selectedCity = null;
+                                  selectedState = null;
+                                  selectedGroup = null;
+                                  selectedCategories.clear();
+                                });
+                              },
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                    color: colorScheme.onSurface, width: 1.5),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                padding:
+                                const EdgeInsets.symmetric(vertical: 14),
                               ),
-                              padding:
-                              const EdgeInsets.symmetric(vertical: 14),
-                            ),
-                            child: Text(
-                              "Clear Filter",
-                              style: TextStyle(
-                                color: colorScheme.onSurface,
-                                fontWeight: FontWeight.w600,
+                              child: Text(
+                                "Clear Filter",
+                                style: TextStyle(
+                                  color: colorScheme.onSurface,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () => Navigator.pop(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFCF3232),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () => Navigator.pop(context),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFCF3232),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                padding:
+                                const EdgeInsets.symmetric(vertical: 14),
                               ),
-                              padding:
-                              const EdgeInsets.symmetric(vertical: 14),
-                            ),
-                            child: const Text(
-                              "Apply Filter",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
+                              child: const Text(
+                                "Apply Filter",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            );
+            ));
           },
         );
       },

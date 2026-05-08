@@ -21,9 +21,8 @@ class CreateScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 40),
-
-                    RichText(
-                      text: const TextSpan(
+                     RichText(
+                      text: TextSpan(
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -40,9 +39,7 @@ class CreateScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 8),
-
                     Padding(
                       padding: EdgeInsets.only(
                         right: MediaQuery.of(context).size.width * 0.33,
@@ -52,18 +49,18 @@ class CreateScreen extends StatelessWidget {
                         style: TextStyle(color: Colors.grey, fontSize: 13),
                       ),
                     ),
-
                     const SizedBox(height: 70),
-
                     const Text('Email',
-                        style: TextStyle(fontWeight: FontWeight.w500)),
+                        style: TextStyle(fontWeight: FontWeight.w500,
+                            color: Colors.black)),
                     const SizedBox(height: 8),
-
                     TextField(
                       controller: authProvider.emailController,
                       keyboardType: TextInputType.emailAddress,
+                      style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         hintText: 'Example23@gmail.com',
+                        hintStyle: const TextStyle(color: Colors.black45),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide:
@@ -75,18 +72,19 @@ class CreateScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 20),
-
                     const Text('Password',
-                        style: TextStyle(fontWeight: FontWeight.w500)),
+                        style: TextStyle(fontWeight: FontWeight.w500,
+                            color: Colors.black)),
                     const SizedBox(height: 8),
-
                     TextField(
                       controller: authProvider.passwordController,
                       obscureText: authProvider.obscurePassword,
+                      style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         hintText: 'Enter your password',
+                        hintStyle: const TextStyle(color: Colors.black45),
+
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -95,23 +93,25 @@ class CreateScreen extends StatelessWidget {
                             authProvider.obscurePassword
                                 ? Icons.visibility_off
                                 : Icons.visibility,
+                            color: Colors.black,
                           ),
                           onPressed: authProvider.togglePasswordVisibility,
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 20),
-
                     const Text('Confirm Password',
-                        style: TextStyle(fontWeight: FontWeight.w500)),
+                        style: TextStyle(fontWeight: FontWeight.w500,
+                            color: Colors.black)),
                     const SizedBox(height: 8),
-
                     TextField(
                       controller: authProvider.confirmPasswordController,
                       obscureText: authProvider.obscurePassword,
+                      style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         hintText: 'Re-enter your password',
+                        hintStyle: const TextStyle(color: Colors.black45),
+
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -120,14 +120,13 @@ class CreateScreen extends StatelessWidget {
                             authProvider.obscurePassword
                                 ? Icons.visibility_off
                                 : Icons.visibility,
+                            color: Colors.black,
                           ),
                           onPressed: authProvider.togglePasswordVisibility,
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 60),
-
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -149,7 +148,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           if (!email.contains("@") ||
                               !email.contains(".")) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -158,7 +156,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           if (password.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -167,7 +164,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           if (password.length < 6) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -176,7 +172,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           if (confirmPassword.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -185,7 +180,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           if (password != confirmPassword) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -194,7 +188,6 @@ class CreateScreen extends StatelessWidget {
                             );
                             return;
                           }
-
                           await authProvider.createAccount(context);
                         },
                         style: ElevatedButton.styleFrom(
@@ -221,13 +214,14 @@ class CreateScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 33),
-
-                    const Center(child: Text("OR")),
-
+                    const Center(
+                        child: Text("OR",
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black))),
                     const SizedBox(height: 40),
-
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -240,7 +234,8 @@ class CreateScreen extends StatelessWidget {
                         ),
                         label: const Text(
                           'Continue with google',
-                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                          style:
+                          TextStyle(fontSize: 14, color: Colors.black54),
                         ),
                         style: OutlinedButton.styleFrom(
                           shape: RoundedRectangleBorder(
@@ -249,9 +244,7 @@ class CreateScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 40),
-
                     Center(
                       child: RichText(
                         text: TextSpan(

@@ -11,10 +11,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Colors.white,
       body: AuthBackground(
         child: SafeArea(
           child: SingleChildScrollView(
@@ -26,75 +24,65 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     const SizedBox(height: 40),
                     RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
+                      text: const TextSpan(
+                        style: TextStyle(
                             fontSize: 24, fontWeight: FontWeight.bold),
                         children: [
-                          const TextSpan(
+                          TextSpan(
                               text: 'Login ',
                               style: TextStyle(color: Colors.red)),
                           TextSpan(
                               text: 'To Your Account',
-                              style:
-                              TextStyle(color: colorScheme.onSurface)),
+                              style: TextStyle(color: Colors.black)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 8),
                     Padding(
                       padding: EdgeInsets.only(
-                          right:
-                          MediaQuery.of(context).size.width * 0.29),
-                      child: Text(
+                          right: MediaQuery.of(context).size.width * 0.29),
+                      child: const Text(
                         'Enter given detail to login to your account',
-                        style: TextStyle(
-                            color: colorScheme.onSurface.withOpacity(0.6),
-                            fontSize: 13),
+                        style: TextStyle(color: Colors.black54, fontSize: 13),
                       ),
                     ),
                     const SizedBox(height: 70),
-                    Text('Phone number',
+                    const Text('Phone number',
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface)),
+                            color: Colors.black)),
                     const SizedBox(height: 8),
                     TextField(
                       controller: authProvider.emailController,
                       keyboardType: TextInputType.emailAddress,
-                      style: TextStyle(color: colorScheme.onSurface),
+                      style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         hintText: 'Example23@gmail.com',
-                        hintStyle: TextStyle(
-                            color:
-                            colorScheme.onSurface.withOpacity(0.5)),
+                        hintStyle: const TextStyle(color: Colors.black45),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
-                              color: colorScheme.outline),
+                          borderSide: const BorderSide(color: Colors.grey),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 14),
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Text('Password',
+                    const Text('Password',
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface)),
+                            color: Colors.black)),
                     const SizedBox(height: 8),
                     TextField(
                       controller: authProvider.passwordController,
                       obscureText: authProvider.obscurePassword,
-                      style: TextStyle(color: colorScheme.onSurface),
+                      style: const TextStyle(color: Colors.black),
                       decoration: InputDecoration(
                         hintText: 'Enter your password',
-                        hintStyle: TextStyle(
-                            color:
-                            colorScheme.onSurface.withOpacity(0.5)),
+                        hintStyle: const TextStyle(color: Colors.black45),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
-                              color: colorScheme.outline),
+                          borderSide: const BorderSide(color: Colors.grey),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 14),
@@ -103,9 +91,8 @@ class LoginScreen extends StatelessWidget {
                               authProvider.obscurePassword
                                   ? Icons.visibility_off
                                   : Icons.visibility,
-                              color: colorScheme.onSurface),
-                          onPressed:
-                          authProvider.togglePasswordVisibility,
+                              color: Colors.black),
+                          onPressed: authProvider.togglePasswordVisibility,
                         ),
                       ),
                     ),
@@ -114,10 +101,10 @@ class LoginScreen extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                         onPressed: () {},
-                        child: Text('Forgot Password?',
+                        child: const Text('Forgot Password?',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
+                                color: Colors.black,
                                 decoration: TextDecoration.underline)),
                       ),
                     ),
@@ -129,39 +116,37 @@ class LoginScreen extends StatelessWidget {
                         onPressed: authProvider.isLoading
                             ? null
                             : () async {
-                          final email = authProvider
-                              .emailController.text
-                              .trim();
+                          final email =
+                          authProvider.emailController.text.trim();
                           final password =
                               authProvider.passwordController.text;
 
                           if (email.isEmpty) {
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(const SnackBar(
-                                content: Text(
-                                    "Email is required")));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text("Email is required")));
                             return;
                           }
                           if (!email.contains("@") ||
                               !email.contains(".")) {
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(const SnackBar(
-                                content: Text(
-                                    "Enter a valid email")));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content:
+                                    Text("Enter a valid email")));
                             return;
                           }
                           if (password.isEmpty) {
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(const SnackBar(
-                                content: Text(
-                                    "Password is required")));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content:
+                                    Text("Password is required")));
                             return;
                           }
                           if (password.length < 6) {
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(const SnackBar(
-                                content: Text(
-                                    "Password must be at least 6 characters")));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text(
+                                        "Password must be at least 6 characters")));
                             return;
                           }
                           await authProvider.login(context);
@@ -184,32 +169,28 @@ class LoginScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 55),
-                    Center(
+                    const Center(
                         child: Text("OR",
                             style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface))),
+                                color: Colors.black))),
                     const SizedBox(height: 43),
                     SizedBox(
                       width: double.infinity,
                       height: 50,
                       child: OutlinedButton.icon(
-                        onPressed:
-                        authProvider.isLoading ? null : () {},
+                        onPressed: authProvider.isLoading ? null : () {},
                         icon: Image.network(
                             'https://www.google.com/favicon.ico',
                             width: 24,
                             height: 24),
-                        label: Text('Continue with google',
+                        label: const Text('Continue with google',
                             style: TextStyle(
-                                fontSize: 14,
-                                color: colorScheme.onSurface
-                                    .withOpacity(0.6))),
+                                fontSize: 14, color: Colors.black54)),
                         style: OutlinedButton.styleFrom(
                             shape: RoundedRectangleBorder(
-                                borderRadius:
-                                BorderRadius.circular(8))),
+                                borderRadius: BorderRadius.circular(8))),
                       ),
                     ),
                     const SizedBox(height: 85),
@@ -218,11 +199,9 @@ class LoginScreen extends StatelessWidget {
                         text: TextSpan(
                           style: const TextStyle(fontSize: 13),
                           children: [
-                            TextSpan(
+                            const TextSpan(
                                 text: "Don't have an account? ",
-                                style: TextStyle(
-                                    color: colorScheme.onSurface
-                                        .withOpacity(0.6))),
+                                style: TextStyle(color: Colors.black54)),
                             TextSpan(
                               text: "Create Account",
                               style: const TextStyle(
