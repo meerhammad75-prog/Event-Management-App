@@ -35,16 +35,16 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
     final imageSize = size.width * 0.75;
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Colors.white,
+
       body: Stack(
         children: [
           // ── White base ──────────────────────────────────────────
-          Container(color: Theme.of(context).scaffoldBackgroundColor),
 
           // ── Pattern overlay: multiply blends black→transparent ──
           // Black pixels become invisible, red pattern shows on white
           Opacity(
-            opacity: 0.3, // ← lower = lighter pattern, raise to darken
+            opacity: 0.8, // ← lower = lighter pattern, raise to darken
             child: ColorFiltered(
               colorFilter: const ColorFilter.mode(
                 Colors.white,
@@ -119,8 +119,10 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: size.width * 0.084,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black, // ← dark text on white bg
+                                fontWeight: FontWeight.w900,
+                                shadows: [
+                                  Shadow(offset: Offset(0.5, 0.5))
+                                ]                       ,         color: Colors.black, // ← dark text on white bg
                               ),
                             ),
 

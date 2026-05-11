@@ -21,19 +21,23 @@ class _VoteScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? const Color(0xFF121212) : Colors.white;
+    final textColor = isDark ? Colors.white : Colors.black;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: bgColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: bgColor,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: textColor),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
+        title: Text(
           'Vote',
           style: TextStyle(
-            color: Colors.black,
+            color: textColor,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
@@ -51,6 +55,7 @@ class _VoteBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<VoteProvider>();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       children: [
@@ -60,39 +65,38 @@ class _VoteBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Question field
-                const _SectionLabel(text: 'Question'),
+                _SectionLabel(text: 'Question', isDark: isDark),
                 const SizedBox(height: 8),
                 _InputField(
                   controller: provider.questionController,
                   hintText: 'Made in Melanin! Black History Month Social',
+                  isDark: isDark,
                 ),
                 const SizedBox(height: 24),
 
-                // Options
-                const _SectionLabel(text: 'Options'),
+                _SectionLabel(text: 'Options', isDark: isDark),
                 const SizedBox(height: 8),
                 _InputField(
                   controller: provider.option1Controller,
                   hintText: 'Option 1',
+                  isDark: isDark,
                 ),
                 const SizedBox(height: 12),
                 _InputField(
                   controller: provider.option2Controller,
                   hintText: 'Option 2',
+                  isDark: isDark,
                 ),
                 const SizedBox(height: 24),
 
-                // Upload Image
-                const _SectionLabel(text: 'Upload Image'),
+                _SectionLabel(text: 'Upload Image', isDark: isDark),
                 const SizedBox(height: 8),
-                const _ImageUploadBox(),
+                _ImageUploadBox(isDark: isDark),
               ],
             ),
           ),
         ),
 
-        // Vote Button
         Padding(
           padding: EdgeInsets.only(
             left: 20,
@@ -109,16 +113,17 @@ class _VoteBody extends StatelessWidget {
 
 class _SectionLabel extends StatelessWidget {
   final String text;
-  const _SectionLabel({required this.text});
+  final bool isDark;
+  const _SectionLabel({required this.text, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w500,
-        color: Colors.black87,
+        color: isDark ? Colors.white : Colors.black87,
       ),
     );
   }
@@ -127,36 +132,43 @@ class _SectionLabel extends StatelessWidget {
 class _InputField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
+  final bool isDark;
 
   const _InputField({
     required this.controller,
     required this.hintText,
+    required this.isDark,
   });
 
   @override
   Widget build(BuildContext context) {
+    final fieldFill = isDark ? const Color(0xFF2A2A2A) : Colors.white;
+    final borderColor =
+    isDark ? Colors.grey.shade700 : const Color(0xFFE0E0E0);
+    final textColor = isDark ? Colors.white : Colors.black87;
+    final hintColor =
+    isDark ? Colors.grey.shade600 : const Color(0xFFAAAAAA);
+
     return TextFormField(
       controller: controller,
-      style: const TextStyle(fontSize: 14, color: Colors.black87),
+      style: TextStyle(fontSize: 14, color: textColor),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(
-          fontSize: 14,
-          color: Color(0xFFAAAAAA),
-        ),
+        hintStyle: TextStyle(fontSize: 14, color: hintColor),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: fieldFill,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+          borderSide: BorderSide(color: borderColor, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCC2222), width: 1.5),
+          borderSide:
+          const BorderSide(color: Color(0xFFCC2222), width: 1.5),
         ),
       ),
     );
@@ -164,7 +176,8 @@ class _InputField extends StatelessWidget {
 }
 
 class _ImageUploadBox extends StatelessWidget {
-  const _ImageUploadBox();
+  final bool isDark;
+  const _ImageUploadBox({required this.isDark});
 
   Future<void> _pickImage(BuildContext context) async {
     final provider = context.read<VoteProvider>();
@@ -179,6 +192,10 @@ class _ImageUploadBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<VoteProvider>();
     final imagePath = provider.imagePath;
+    final fieldFill = isDark ? const Color(0xFF2A2A2A) : Colors.white;
+    final borderColor =
+    isDark ? Colors.grey.shade700 : const Color(0xFFE0E0E0);
+    final iconColor = isDark ? Colors.grey.shade400 : Colors.black54;
 
     return GestureDetector(
       onTap: () => _pickImage(context),
@@ -186,8 +203,8 @@ class _ImageUploadBox extends StatelessWidget {
         width: 130,
         height: 120,
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: const Color(0xFFE0E0E0), width: 1),
+          color: fieldFill,
+          border: Border.all(color: borderColor, width: 1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: imagePath != null
@@ -222,15 +239,12 @@ class _ImageUploadBox extends StatelessWidget {
         )
             : Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Icon(Icons.upload, size: 32, color: Colors.black54),
-            SizedBox(height: 6),
+          children: [
+            Icon(Icons.upload, size: 32, color: iconColor),
+            const SizedBox(height: 6),
             Text(
               'Upload',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black54,
-              ),
+              style: TextStyle(fontSize: 14, color: iconColor),
             ),
           ],
         ),
@@ -265,7 +279,8 @@ class _VoteButton extends StatelessWidget {
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFCC2222),
-          disabledBackgroundColor: const Color(0xFFCC2222).withOpacity(0.6),
+          disabledBackgroundColor:
+          const Color(0xFFCC2222).withOpacity(0.6),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

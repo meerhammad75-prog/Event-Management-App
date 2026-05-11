@@ -43,30 +43,112 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
 
-            // Theme setup
+            // Current Theme Mode
             themeMode: currentMode,
 
-            // Light Theme
+            // ================= LIGHT THEME =================
             theme: ThemeData.light().copyWith(
+              scaffoldBackgroundColor: Colors.white,
+
+              cardColor: Colors.white,
+
+              dividerColor: Colors.grey.shade300,
+
+              appBarTheme: const AppBarTheme(
+                backgroundColor: Colors.white,
+                elevation: 0,
+                iconTheme: IconThemeData(color: Colors.black),
+                titleTextStyle: TextStyle(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              colorScheme: ColorScheme.light(
+                primary: const Color(0xFFCC2222),
+                secondary: const Color(0xFFCC2222),
+              ),
+
+              switchTheme: SwitchThemeData(
+                thumbColor: WidgetStateProperty.all(
+                  const Color(0xFFCC2222),
+                ),
+                trackColor: WidgetStateProperty.all(
+                  const Color(0xFFCC2222).withOpacity(0.4),
+                ),
+              ),
+
+              elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFCC2222),
+                  foregroundColor: Colors.white,
+                ),
+              ),
+
               textTheme: GoogleFonts.poppinsTextTheme(
                 ThemeData.light().textTheme,
+              ).apply(
+                bodyColor: Colors.black,
+                displayColor: Colors.black,
               ),
             ),
 
-            // Dark Theme
+            // ================= DARK THEME =================
             darkTheme: ThemeData.dark().copyWith(
+              scaffoldBackgroundColor: const Color(0xFF121212),
+
+              cardColor: const Color(0xFF1E1E1E),
+
+              dividerColor: Colors.grey.shade800,
+
+              appBarTheme: const AppBarTheme(
+                backgroundColor: Color(0xFF121212),
+                elevation: 0,
+                iconTheme: IconThemeData(color: Colors.white),
+                titleTextStyle: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              colorScheme: ColorScheme.dark(
+                primary: const Color(0xFFCC2222),
+                secondary: const Color(0xFFCC2222),
+              ),
+
+              switchTheme: SwitchThemeData(
+                thumbColor: WidgetStateProperty.all(
+                  const Color(0xFFCC2222),
+                ),
+                trackColor: WidgetStateProperty.all(
+                  const Color(0xFFCC2222).withOpacity(0.4),
+                ),
+              ),
+
+              elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFCC2222),
+                  foregroundColor: Colors.white,
+                ),
+              ),
+
               textTheme: GoogleFonts.poppinsTextTheme(
                 ThemeData.dark().textTheme,
+              ).apply(
+                bodyColor: Colors.white,
+                displayColor: Colors.white,
               ),
             ),
 
+            // ================= ROUTES =================
             initialRoute: '/',
 
             routes: {
               '/': (context) => SplashScreen(),
 
-              '/walkthrough': (context) =>
-                  WalkthroughScreen(),
+              '/walkthrough': (context) => WalkthroughScreen(),
 
               '/login': (context) => LoginScreen(),
 
